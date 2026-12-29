@@ -31,13 +31,13 @@ class Pet{
 
         void feed(){
             cout << "You fed your pet!" << endl;
-            if (hunger < 0){
+            if (hunger >= 8){
                 hunger -= 8;
             }
             else{
                 hunger = 0;
             }
-            if (happiness > 0){
+            if (happiness >= 5){
                 happiness -= 5;
             }
             else{
@@ -48,7 +48,7 @@ class Pet{
         void play(){
             cout << "You played with your pet"<< endl;
             
-            if(happiness < 100){
+            if(happiness <= 80){
                 happiness += 20;
             }
             
@@ -56,7 +56,7 @@ class Pet{
                 happiness = 100;
             }
             
-            if (hunger < 100){
+            if (hunger <= 90){
                 hunger += 10;
             }
             
@@ -67,7 +67,7 @@ class Pet{
         }
         
         void showStat(){
-            cout << "[" << name << "]" << " Hunger: " << hunger << " Happines: " << happiness << endl;
+            cout << "[" << name << "]" << " Hunger: " << hunger << " Happiness: " << happiness << endl;
         }
 };
 
