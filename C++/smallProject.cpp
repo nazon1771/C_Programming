@@ -93,10 +93,9 @@ int main(){
             p.play();
         }
 
-        else{
+        else if (choice == 3){
             p.showStat();
         }
-        
     }
 }
 
