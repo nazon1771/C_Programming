@@ -71,12 +71,22 @@ class Pet{
         }
 };
 
+class Puppy : public Pet{
+    public:
+        Puppy(string n,int h,int happy): Pet(n,h,happy){}   
+
+        void showStat(){
+            cout << "[Puppy] ";
+            Pet::showStat();
+        }
+};
+
 int main(){
     string givenName;
     cout << "Choose Your Pet Name!: ";
     cin >> givenName;
     cout << endl;
-    Pet p(givenName,30,20);
+    Puppy p(givenName,30,20);
     int choice = -1;
     
     cout << "A menu: 1 feed, 2 play, 3 status, 0 quit" << endl;
