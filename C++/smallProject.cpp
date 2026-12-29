@@ -79,6 +79,10 @@ class Puppy : public Pet{
             cout << "[Puppy] ";
             Pet::showStat();
         }
+
+        void bark(){
+            cout << "Woof Woof!" << endl;
+        }
 };
 
 int main(){
@@ -89,7 +93,7 @@ int main(){
     Puppy p(givenName,30,20);
     int choice = -1;
     
-    cout << "A menu: 1 feed, 2 play, 3 status, 0 quit" << endl;
+    cout << "A menu: 1 feed, 2 play, 3 status, 4.bark, 0 quit" << endl;
     while (choice != 0)
     {
         cin >> choice;
@@ -105,6 +109,9 @@ int main(){
 
         else if (choice == 3){
             p.showStat();
+        }
+        else if (choice == 4){
+            p.bark();
         }
     }
 }
