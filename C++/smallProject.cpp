@@ -1,0 +1,102 @@
+/*Project idea: Virtual Pet 🐶
+
+You feed and play with a pet by typing numbers in the terminal.
+
+• A Pet class with a name, hunger and happiness
+• feed() lowers hunger, but never below 0
+• play() raises happiness and also hunger
+• A menu: 1 feed, 2 play, 3 status, 0 quit
+
+Build it in this order, running it after each step:
+
+1. The Pet class with a constructor and show().
+2. feed() and play(), tested from main().
+3. The menu, using cin in a loop.*/
+
+#include <iostream>
+#include <string>
+using namespace std;
+class Pet{
+    private:
+        string name;
+        int hunger;
+        int happiness;
+
+    public:
+        Pet(string n,int h,int happy){
+            name = n;
+            hunger = h;
+            happiness = happy;
+        }
+
+        void feed(){
+            cout << "You fed your pet!" << endl;
+            if (hunger < 0){
+                hunger -= 8;
+            }
+            else{
+                hunger = 0;
+            }
+            if (happiness > 0){
+                happiness -= 5;
+            }
+            else{
+                happiness = 0;
+            }
+        }
+
+        void play(){
+            cout << "You played with your pet"<< endl;
+            
+            if(happiness < 100){
+                happiness += 20;
+            }
+            
+            else{
+                happiness = 100;
+            }
+            
+            if (hunger < 100){
+                hunger += 10;
+            }
+            
+            else{
+                hunger = 100;
+            }
+
+        }
+        
+        void showStat(){
+            cout << "[" << name << "]" << " Hunger: " << hunger << " Happines: " << happiness << endl;
+        }
+};
+
+int main(){
+    string givenName;
+    cout << "Choose Your Pet Name!: ";
+    cin >> givenName;
+    cout << endl;
+    Pet p(givenName,30,20);
+    int choice = -1;
+    
+    cout << "A menu: 1 feed, 2 play, 3 status, 0 quit" << endl;
+    while (choice != 0)
+    {
+        cin >> choice;
+        
+        if (choice == 1){
+            p.feed();
+        }
+
+        else if (choice == 2)
+        {
+            p.play();
+        }
+
+        else{
+            p.showStat();
+        }
+        
+    }
+}
+
