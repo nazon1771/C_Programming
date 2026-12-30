@@ -56,26 +56,29 @@ int main(){
     int choice = -1;
 
     vector<Animal*> animals = {&dog, &cat, &cow};
-    for (Animal* animal : animals){
-        animal->sound();
-    }
 
     while(choice != 0){
         cout << "Choose an animal to hear its sound:" << endl;
         cout << "1. Dog" << endl;
         cout << "2. Cat" << endl;
         cout << "3. Cow" << endl;
+        cout << "4. All" << endl;
         cout << "0. Exit" << endl;
     
         cin >> choice;
         if (choice == 1){
-            speak(dog);
+            speak(*animals[0]);
         }
         else if (choice == 2){
-            speak(cat);
+            speak(*animals[1]);
         }
         else if (choice == 3){
-            speak(cow);
+            speak(*animals[2]);
+        }
+        else if (choice == 4){
+            for (Animal* animal : animals){
+                animal->sound();
+            }
         }
     }   
 }
