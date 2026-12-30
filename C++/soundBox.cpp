@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 class Animal{
@@ -53,6 +54,11 @@ int main(){
     Cow cow("Bessie");
 
     int choice = -1;
+
+    vector<Animal*> animals = {&dog, &cat, &cow};
+    for (Animal* animal : animals){
+        animal->sound();
+    }
 
     while(choice != 0){
         cout << "Choose an animal to hear its sound:" << endl;
