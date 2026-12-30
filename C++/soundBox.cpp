@@ -52,7 +52,24 @@ int main(){
     Cat cat("Fluffy");
     Cow cow("Bessie");
 
-    speak(dog);
-    speak(cat);
-    speak(cow);
+    int choice = -1;
+
+    cout << "Choose an animal to hear its sound:" << endl;
+    cout << "1. Dog" << endl;
+    cout << "2. Cat" << endl;
+    cout << "3. Cow" << endl;
+    cout << "0. Exit" << endl;
+    
+    while(choice != 0){
+        cin >> choice;
+        if (choice == 1){
+            speak(dog);
+        }
+        else if (choice == 2){
+            speak(cat);
+        }
+        else if (choice == 3){
+            speak(cow);
+        }
+    }   
 }
