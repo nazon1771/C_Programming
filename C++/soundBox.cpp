@@ -54,13 +54,13 @@ int main(){
 
     int choice = -1;
 
-    cout << "Choose an animal to hear its sound:" << endl;
-    cout << "1. Dog" << endl;
-    cout << "2. Cat" << endl;
-    cout << "3. Cow" << endl;
-    cout << "0. Exit" << endl;
-    
     while(choice != 0){
+        cout << "Choose an animal to hear its sound:" << endl;
+        cout << "1. Dog" << endl;
+        cout << "2. Cat" << endl;
+        cout << "3. Cow" << endl;
+        cout << "0. Exit" << endl;
+    
         cin >> choice;
         if (choice == 1){
             speak(dog);
